@@ -1,0 +1,12 @@
+name: "NEAR Task Runner Demo"
+description: "Runs a deterministic task and emits a summary"
+inputs:
+  task-name:
+    description: "Human-readable task name"
+    required: true
+outputs:
+  summary:
+    description: "Execution summary"
+runs:
+  using: "node20"
+  main: "run.mjs"

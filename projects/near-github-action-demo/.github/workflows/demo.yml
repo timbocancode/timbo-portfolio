@@ -1,0 +1,14 @@
+name: Demo Action Usage
+on:
+  workflow_dispatch:
+
+jobs:
+  run-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: near_demo
+        uses: ./projects/near-github-action-demo
+        with:
+          task-name: "compile acceptance report"
+      - run: echo "${{ steps.near_demo.outputs.summary }}"
